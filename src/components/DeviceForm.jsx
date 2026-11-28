@@ -11,9 +11,17 @@ export default function DeviceForm({
         isActive: true,
     });
 
+    const [errors, setErrors] = useState({});
+
     function handleSubmit(event) {
         event.preventDefault();
-        onAdd(formData);
+        const result = onAdd(formData);
+        if (result && Object.keys(result).length > 0) {
+            setErrors(result)
+        }
+        else {
+            setErrors({})
+        }
     }
 
     function handleChange(event) {
@@ -38,6 +46,7 @@ export default function DeviceForm({
                     />
                 </label>
             </p>
+            {errors.name && <p className="error">{errors.name}</p>}
             <p>
                 <label>
                     Operating system{" "}
@@ -52,6 +61,7 @@ export default function DeviceForm({
                     </select>
                 </label>
             </p>
+            {errors.platform && <p className="error">{errors.platform}</p>}
             <p>
                 <label>
                     <input
@@ -62,6 +72,7 @@ export default function DeviceForm({
                     /> Active
                 </label>
             </p>
+            {errors.isActive && <p className="error">{errors.isActive}</p>}
             <div className="actions">
                 <button type="submit">Add device</button>
                 <button type="button"
