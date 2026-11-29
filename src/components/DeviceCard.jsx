@@ -3,6 +3,7 @@ import {useState} from "react";
 export default function DeviceCard({device, deleteDevice, editDevice}) {
     const [isEditing, setIsEditing] = useState(false);
     const [draftName, setDraftName] = useState(device.name);
+    const [error, setError] = useState("");
 
     function handleSaveClick() {
         const newName = draftName.trim()
@@ -10,9 +11,15 @@ export default function DeviceCard({device, deleteDevice, editDevice}) {
             handleCancelClick()
             return;
         }
-        editDevice(device.id, newName);
+        const errorMessage = editDevice(device.id, newName);
+        if (errorMessage) {
+            setError(errorMessage)
+            return;
+        }
+        setError("")
         setDraftName(newName);
         setIsEditing(false);
+
     }
 
     function handleCancelClick() {
@@ -30,6 +37,7 @@ export default function DeviceCard({device, deleteDevice, editDevice}) {
                        }}
                        onChange={(e) =>
                            setDraftName(e.target.value)}/> : <h2>{device.name}</h2>}
+            {error && <p className="error">{error}</p>}
             <p>Platform: {device.platform}</p>
             <div className='actions'>
                 <button disabled={isEditing} onClick={() => setIsEditing(true)}>Edit</button>
